@@ -1,0 +1,81 @@
+# ============================================================
+# GPU Sentinel — Configuration
+# ============================================================
+
+fleet:
+  # Number of GPUs to monitor (auto-detected via DCGM when 0)
+  num_gpus: 4
+
+  # Use DCGM telemetry (false = synthetic data for demo)
+  use_dcgm: false
+
+  # Monitoring interval in milliseconds
+  poll_interval_ms: 100
+
+# Time-series analysis
+time_series:
+  # Sliding window size (number of samples)
+  window_size: 256
+
+  # Number of autocorrelation lags for spectral detection
+  num_lags: 16
+
+# Detection thresholds
+thresholds:
+  # Z-score magnitude to flag a spike
+  z_score: 3.0
+
+  # Minimum Pearson |r| — below this triggers a correlation break
+  correlation_min: 0.5
+
+  # Slope magnitude to flag a trend drift (units per sample)
+  slope: 0.05
+
+  # Spectral distance to flag a pattern shift (L2 of half-window diff)
+  spectral_distance: 0.3
+
+# Digital twin
+digital_twin:
+  # EMA smoothing factor (0 = static, 1 = no smoothing)
+  ema_alpha: 0.01
+
+  # Thermal model: T_predicted = ambient + k_thermal * power
+  ambient_temp_c: 30.0
+  k_thermal_init: 0.15
+
+  # Power model: P_predicted = idle + k_power * utilization
+  idle_power_w: 50.0
+  k_power_init: 2.5
+
+  # Degradation parameters
+  thermal_stress_threshold_c: 80.0
+  ecc_rate_threshold: 0.001
+
+  # Base MTTF in hours (default: 1 year)
+  base_mttf_hours: 8760
+
+# Alert management
+alerts:
+  # Cooldown per (gpu, metric, anomaly_type) in milliseconds
+  cooldown_ms: 30000
+
+  # Recurrence count to escalate severity
+  escalation_recurrence: 5
+
+  # Health score below which severity is escalated
+  health_escalation_threshold: 0.5
+
+  # MTTF hours below which severity is escalated to emergency
+  mttf_emergency_hours: 500
+
+  # Maximum alert history to retain
+  max_history: 10000
+
+# Prometheus metrics export
+metrics:
+  # Metric name prefix
+  prefix: "gs_"
+
+  # HTTP endpoint (future — currently rendered to stdout)
+  # endpoint: "0.0.0.0:9100"
+  # path: "/metrics"
