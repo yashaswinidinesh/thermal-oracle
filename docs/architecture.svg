@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="720" viewBox="0 0 820 720">
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="720" fill="#ffffff" rx="8"/>
+
+  <!-- Title -->
+  <text x="410" y="32" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#24292f">Thermal Oracle — System Architecture</text>
+  <text x="410" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#57606a">GPU fleet health monitoring with CUDA-accelerated anomaly detection and predictive digital twins</text>
+
+  <!-- GPU Fleet -->
+  <rect x="100" y="72" width="140" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="170" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#24292f">GPU 0</text>
+
+  <rect x="260" y="72" width="140" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="330" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#24292f">GPU 1</text>
+
+  <rect x="420" y="72" width="140" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="490" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#24292f">GPU 2</text>
+
+  <rect x="580" y="72" width="140" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="650" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#24292f">GPU N</text>
+
+  <text x="556" y="96" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#8b949e">···</text>
+
+  <!-- Arrows from GPUs down -->
+  <line x1="170" y1="112" x2="170" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="330" y1="112" x2="330" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="490" y1="112" x2="490" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="650" y1="112" x2="650" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Telemetry Collector -->
+  <rect x="100" y="150" width="620" height="54" rx="6" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
+  <text x="410" y="174" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#0969da">Telemetry Collector (DCGM)</text>
+  <text x="410" y="192" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#57606a">Temperature · power · utilization · memory · ECC errors · throttle events</text>
+
+  <!-- Arrow down -->
+  <line x1="410" y1="204" x2="410" y2="236" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Fleet Monitor Container -->
+  <rect x="60" y="236" width="700" height="300" rx="10" fill="#eff8ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text x="410" y="260" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#0969da">Fleet Monitor</text>
+  <text x="410" y="276" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#57606a">Orchestrates per-GPU detection, digital twin updates, and alert evaluation</text>
+
+  <!-- CUDA Anomaly Detector -->
+  <rect x="90" y="294" width="300" height="100" rx="6" fill="#fbefff" stroke="#a475f0" stroke-width="1"/>
+  <text x="240" y="316" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#8250df">CUDA Anomaly Detector</text>
+
+  <!-- Sub-boxes inside anomaly detector -->
+  <rect x="105" y="328" width="126" height="30" rx="4" fill="#f1e5ff" stroke="#a475f0" stroke-width="0.6"/>
+  <text x="168" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#8250df">Welford Z-Score</text>
+
+  <rect x="245" y="328" width="130" height="30" rx="4" fill="#f1e5ff" stroke="#a475f0" stroke-width="0.6"/>
+  <text x="310" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#8250df">Pearson Correlation</text>
+
+  <rect x="105" y="366" width="126" height="22" rx="4" fill="#f1e5ff" stroke="#a475f0" stroke-width="0.6"/>
+  <text x="168" y="381" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8250df">Autocorrelation</text>
+
+  <rect x="245" y="366" width="130" height="22" rx="4" fill="#f1e5ff" stroke="#a475f0" stroke-width="0.6"/>
+  <text x="310" y="381" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#8250df">Spectral (FFT-free)</text>
+
+  <!-- Arrow right from anomaly detector to digital twin -->
+  <line x1="390" y1="344" x2="430" y2="344" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Digital Twin -->
+  <rect x="430" y="294" width="300" height="100" rx="6" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
+  <text x="580" y="316" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a7f37">Digital Twin Engine</text>
+
+  <rect x="445" y="328" width="130" height="30" rx="4" fill="#dcffe4" stroke="#4ac26b" stroke-width="0.6"/>
+  <text x="510" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#1a7f37">EMA Baselines</text>
+
+  <rect x="590" y="328" width="126" height="30" rx="4" fill="#dcffe4" stroke="#4ac26b" stroke-width="0.6"/>
+  <text x="653" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#1a7f37">Thermal Model</text>
+
+  <rect x="445" y="366" width="130" height="22" rx="4" fill="#dcffe4" stroke="#4ac26b" stroke-width="0.6"/>
+  <text x="510" y="381" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1a7f37">Power Model</text>
+
+  <rect x="590" y="366" width="126" height="22" rx="4" fill="#dcffe4" stroke="#4ac26b" stroke-width="0.6"/>
+  <text x="653" y="381" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1a7f37">MTTF Predictor</text>
+
+  <!-- Arrows down from detector and twin to alert manager -->
+  <line x1="240" y1="394" x2="240" y2="440" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="580" y1="394" x2="580" y2="440" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Alert Manager -->
+  <rect x="160" y="440" width="500" height="56" rx="6" fill="#ffebe9" stroke="#ff8182" stroke-width="1"/>
+  <text x="410" y="464" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#cf222e">Alert Manager</text>
+  <text x="410" y="482" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#57606a">Severity classification · cooldown suppression · alert history ring buffer</text>
+
+  <!-- Dashed line to metrics exporter -->
+  <line x1="130" y1="468" x2="130" y2="560" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Arrow down from alert manager -->
+  <line x1="410" y1="496" x2="410" y2="510" stroke="#57606a" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- End of fleet monitor container -->
+
+  <!-- Metrics Exporter -->
+  <rect x="80" y="560" width="220" height="48" rx="6" fill="#ddf4ff" stroke="#54aeff" stroke-width="1"/>
+  <text x="190" y="581" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#0969da">Metrics Exporter</text>
+  <text x="190" y="598" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#57606a">Prometheus: health scores, anomaly counts</text>
+
+  <!-- Alert Outputs -->
+  <rect x="320" y="560" width="180" height="48" rx="6" fill="#ffebe9" stroke="#ff8182" stroke-width="1"/>
+  <text x="410" y="581" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#cf222e">Alert Output</text>
+  <text x="410" y="598" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#57606a">Critical · Warning · Info</text>
+
+  <!-- Predictive Output -->
+  <rect x="520" y="560" width="220" height="48" rx="6" fill="#dafbe1" stroke="#4ac26b" stroke-width="1"/>
+  <text x="630" y="581" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1a7f37">Predictive Output</text>
+  <text x="630" y="598" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#57606a">MTTF estimates · degradation trends</text>
+
+  <!-- Arrows from alert manager to outputs -->
+  <line x1="300" y1="536" x2="190" y2="560" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="410" y1="536" x2="410" y2="560" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="520" y1="536" x2="630" y2="560" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Dashboard -->
+  <rect x="250" y="630" width="320" height="44" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="410" y="656" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#24292f">Fleet Health Dashboard</text>
+
+  <!-- Arrows to dashboard -->
+  <line x1="190" y1="608" x2="330" y2="630" stroke="#57606a" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="410" y1="608" x2="410" y2="630" stroke="#57606a" stroke-width="1.2" marker-end="url(#ah)"/>
+  <line x1="630" y1="608" x2="490" y2="630" stroke="#57606a" stroke-width="1.2" marker-end="url(#ah)"/>
+
+  <!-- Legend -->
+  <rect x="80" y="694" width="10" height="10" rx="2" fill="#fbefff" stroke="#a475f0" stroke-width="0.8"/>
+  <text x="96" y="704" font-family="sans-serif" font-size="10" fill="#57606a">CUDA kernels</text>
+  <rect x="200" y="694" width="10" height="10" rx="2" fill="#ddf4ff" stroke="#54aeff" stroke-width="0.8"/>
+  <text x="216" y="704" font-family="sans-serif" font-size="10" fill="#57606a">Infrastructure</text>
+  <rect x="340" y="694" width="10" height="10" rx="2" fill="#dafbe1" stroke="#4ac26b" stroke-width="0.8"/>
+  <text x="356" y="704" font-family="sans-serif" font-size="10" fill="#57606a">Digital twin</text>
+  <rect x="460" y="694" width="10" height="10" rx="2" fill="#ffebe9" stroke="#ff8182" stroke-width="0.8"/>
+  <text x="476" y="704" font-family="sans-serif" font-size="10" fill="#57606a">Alerts</text>
+  <rect x="550" y="694" width="10" height="10" rx="2" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="566" y="704" font-family="sans-serif" font-size="10" fill="#57606a">External</text>
+</svg>

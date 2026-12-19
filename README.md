@@ -2,29 +2,9 @@
 
 > **Predictive failure detection for GPU datacenters** — CUDA-accelerated anomaly detection with physics-informed digital twins, Welford's online statistics, and predictive MTTF estimation for GPU fleet health monitoring.
 
-[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17) [![CUDA](https://img.shields.io/badge/CUDA-11.0%2B-green.svg)](https://developer.nvidia.com/cuda-toolkit) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Build](https://img.shields.io/badge/build-CMake%203.18%2B-orange.svg)](CMakeLists.txt)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17) [![CUDA](https://img.shields.io/badge/CUDA-11.0%2B-green.svg)](https://developer.nvidia.com/cuda-toolkit) [![Build](https://img.shields.io/badge/build-CMake%203.18%2B-orange.svg)](CMakeLists.txt) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yashaswinidinesh/thermal-oracle/blob/main/notebooks/run_on_colab.ipynb)
 
-```
-  ┌────────────────────────────────────────────────────────────────┐
-  │                      THERMAL ORACLE                            │
-  │                                                                │
-  │  GPU 0 ──┐                                                     │
-  │  GPU 1 ──┤   ┌──────────┐   ┌───────────┐   ┌─────────────┐  │
-  │  GPU 2 ──┼──▶│Telemetry │──▶│ 6 CUDA    │──▶│  Digital    │  │
-  │  GPU 3 ──┤   │Collector │   │ Anomaly   │   │  Twins      │  │
-  │  ...   ──┤   │(12 metrics│   │ Detectors │   │ (per GPU)   │  │
-  │  GPU N ──┘   │ per GPU) │   │           │   │             │  │
-  │              └──────────┘   └─────┬─────┘   └──────┬──────┘  │
-  │                                   │                 │          │
-  │              ┌────────────────────┴─────────────────┘          │
-  │              ▼                                                 │
-  │  ┌──────────────────┐   ┌────────────────┐   ┌────────────┐  │
-  │  │  Alert Manager   │──▶│ Prometheus     │──▶│ Fleet      │  │
-  │  │ (dedup, severity │   │ Exporter       │   │ Dashboard  │  │
-  │  │  escalation)     │   │                │   │            │  │
-  │  └──────────────────┘   └────────────────┘   └────────────┘  │
-  └────────────────────────────────────────────────────────────────┘
-```
+![Architecture](docs/architecture.svg)
 
 ---
 
@@ -58,14 +38,14 @@ All six kernels run on GPU. The digital twin uses **physics-informed thermal and
 ### Demo Run (5-phase simulation with 8 GPUs)
 
 ```
-╔══════════════════════════════════════════════════════════════╗
+╔════════════════════════════════════════════════════════════╗
 ║              Thermal Oracle — GPU Fleet Monitor Demo         ║
-╠══════════════════════════════════════════════════════════════╣
+╠════════════════════════════════════════════════════════════╣
 ║  Fleet: 8 GPUs (simulated telemetry)                         ║
 ║  Metrics: 12 per GPU (temp, power, memory, utilization...)   ║
 ║  Detection: 6 parallel CUDA kernels per cycle                ║
 ║  Digital Twin: EMA baseline + physics model per GPU          ║
-╚══════════════════════════════════════════════════════════════╝
+╚════════════════════════════════════════════════════════════╝
 
 [collector] Initialized ring buffers: 8 GPUs x 12 metrics x 1024 samples
 [detector]  Allocated GPU buffers for 8 GPUs (z-score, correlation, trend, spectral)
@@ -461,9 +441,3 @@ This project is part of a **full-stack GPU/LLM infrastructure trilogy**:
 | **Hardware** | **thermal-oracle** (this repo) | GPU fleet health monitoring with digital twins |
 
 Together: **application → memory → hardware**.
-
----
-
-## License
-
-MIT
